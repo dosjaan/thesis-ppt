@@ -1,0 +1,95 @@
+% **************************************************************
+% Hi! Edit this file for your presentation!
+% **************************************************************
+
+% ==================///==================///==================///
+% ==================/// LATEX'S STUFF
+% ==================///==================///==================///
+\documentclass{beamer}
+\usepackage{fontspec}
+\usepackage{polyglossia}
+\usepackage{setspace}
+\setdefaultlanguage{english}
+\setotherlanguage{mongolian}
+\usepackage{amsfonts,amsmath}
+\usepackage{tikz}
+\usetikzlibrary{arrows.meta}     % ← хэрэгтэй!
+\usetikzlibrary{positioning}     % ← "right=of node" ажиллах
+\usetikzlibrary{shapes.geometric}
+\usetikzlibrary{calc}
+
+\usetheme{_statale}
+\usefonttheme[onlymath]{serif}
+
+\setmainfont{DejaVu Sans}
+\setsansfont{DejaVu Sans}
+\setmonofont{DejaVu Sans Mono}
+\newfontfamily\mongolianfont{DejaVu Sans}
+\newfontfamily\mongolianfontsf{DejaVu Sans}
+
+\newcommand{\testcolor}[1]{\colorbox{#1}{\textcolor{#1}{test}}~\texttt{#1}}
+\newcommand{\hrefcol}[2]{\textcolor{cyan}{\href{#1}{#2}}}
+\titlebackground*{assets/background}
+\AtBeginSection[]{}
+
+\setbeamerfont{frametitle}{size=\large,series=\bfseries}
+\setbeamerfont{block title}{size=\normalsize,series=\bfseries}
+\setbeamerfont{block body}{size=\small}
+\setbeamerfont{itemize/enumerate body}{size=\small}
+\setbeamerfont{itemize/enumerate subbody}{size=\footnotesize}
+\setbeamerfont{normal text}{size=\small}
+
+\AtBeginEnvironment{frame}{%
+  \setstretch{1.08}%
+  \setlength{\parskip}{0.25em}%
+  \setlength{\parindent}{0pt}%
+}
+
+\addtobeamertemplate{itemize/enumerate body begin}{%
+  \setlength{\itemsep}{0.45em}%
+  \setlength{\topsep}{0.35em}%
+  \setlength{\parsep}{0.2em}%
+}{}
+
+% ==================///==================///==================///
+% ==================/// SPLASH PAGE
+% ==================///==================///==================///
+\title{Роботын байршил\\  тодорхойлох алгоритмыг FPGA хавтан дээр хөгжүүлэх нь}
+\subtitle{Бакалаврын судалгааны ажил}
+
+\author{Гүйцэтгэгч: Т.Досжан}
+\date{\today}
+
+% Supervisors
+\newcommand{\supervisor}{Удирдагч: Дэд.Проф. Р.Амартүвшин \\  Удирдагч: Дэд.Проф. М.Баярпүрэв}
+\titlegraphic{\supervisor}
+
+\IDnumber{21B1NUM0423}
+
+% ==================///==================///==================///
+% ==================/// START PRESENTATION
+% ==================///==================///==================///
+
+\begin{document}
+\maketitle
+
+\footlinecolor{maincolor}
+
+% Table of contents
+\begin{frame}{Агуулга}
+\tableofcontents
+\end{frame}
+
+% ==================///==================///==================///
+% ==================/// BODY'S PRESENTATION
+% ==================///==================///==================///
+
+\input{sections/introduction}
+
+
+% ==================///==================///==================///
+% ==================/// END PRESENTATION
+% ==================///==================///==================///
+
+\backmatter
+\end{document}

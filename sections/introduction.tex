@@ -1,0 +1,199 @@
+\section{Зорилго}
+
+\begin{frame}{Зорилго}
+\begin{columns}
+\begin{column}{0.55\textwidth}
+\small
+\setstretch{1.05}
+Роботod газартай байнга харьцаж байхаар байрласан эргэлтийн энкодерийн хэмжилтийг ашиглан хавтгай гадаргуу дээрх роботын энкодер тус бүрийн хурдыг тооцоолох, улмаар эдгээр хурдны мэдээлэлд үндэслэн роботын байрлал болон чиглэлийн өнцгийг тодорхойлох алгоритмыг боловсруулж FPGA дээр хэрэгжүүлэх.
+\end{column}
+\begin{column}{0.5\textwidth}
+\includegraphics[width=\textwidth]{assets/Screenshot from 2026-03-05 23-06-36.png}
+\end{column}
+\end{columns}
+\end{frame}
+
+%=======================================================================
+\section{Зорилт}
+\begin{frame}[shrink=4]{Зорилтууд}
+\setstretch{1.0}
+\setlength{\parskip}{0pt}
+\setlength{\itemsep}{0.15em}
+\setlength{\topsep}{0.15em}
+\begin{columns}
+\begin{column}{0.5\textwidth}
+\scriptsize
+\textbf{1. Туршилтын платформ}
+\begin{itemize}
+    \item Байршил тодорхойлох алгоритмд ашиглахад тохирох платформыг хийж гүйцэтгэх
+\end{itemize}
+\textbf{2. Онолын судалгаа}
+\begin{itemize}
+    \item Дугуйн хурд тодорхойлох алгоритмыг судлах
+    \item Роботын байрлал тодорхойлох алгоритмын  судлах
+\end{itemize}
+\end{column}
+\begin{column}{0.5\textwidth}
+\scriptsize
+\textbf{3. Хэрэгжүүлэлт}
+\begin{itemize}
+    \item Хурд тооцоолох алгоритмуудыг Микроконтроллер болон FPGA дээр хэрэгжүүлэх
+    \item Дугуйн хурдны мэдээллийг ашиглан роботын байрлалыг тооцоолох алгоритмыг FPGA дээр хэрэгжүүлэх
+\end{itemize}
+\textbf{4. Туршилт ба үнэлгээ}
+\begin{itemize}
+    \item Туршилтын платформд суурьлуулж турших
+    \item Туршилтын үр дүнг LiDAR болон IMU мэдрэгчийн мэдээлэлтэй харьцуулан шалгах
+\end{itemize}
+\end{column}
+\end{columns}
+\end{frame}
+
+%=======================================================================
+\section{Өмнөх хэрэгжүүлэлт}
+\begin{frame}
+\frametitle{Микроконтроллер ашиглан роботын байршил тодорхойлох алгоритмыг хэрэгжүүлсэн}
+\begin{columns}  % adding [onlytextwidth] the left margins will be set correctly
+\begin{column}{0.45\textwidth}
+\begin{itemize}
+    \item ARM Cortex-M4 суурилсан STM32F446RE микроконтроллер ашигласан
+    \item Байршил тодорхойлох алгоритмыг C хэл дээр бичиж хэрэгжүүлсэн
+    \item Алгоритмын гүйцэтгэлийг бодит робот буюу Робокон 2024 тэмцээний роботод ашиглаж туршсан
+\end{itemize}
+
+\end{column}
+\begin{column}{0.55\textwidth}
+\includegraphics[width=\textwidth]
+{assets/Arch.PNG}
+\end{column}
+\end{columns}
+\end{frame}
+\begin{frame}
+\frametitle{Байршил олох алгоритмын үр дүн}
+\includegraphics[width=\textwidth]{assets/Screenshot from 2026-03-06 11-09-33.png}
+\end{frame}
+%=======================================================================
+
+
+%=======================================================================
+\section{Системийн бүтэц}
+\begin{frame}{Xilinx(AMD) Zynq 7000 SoC}
+\begin{columns}
+    \begin{column}{0.55\textwidth}
+        \textbf{Техникийн үзүүлэлтүүд:}
+        \begin{itemize}
+            \item \textbf{Процессор:} Dual Core ARM Cortex-A9, 1 GHz
+            \item \textbf{Санах ой:} 512MB DDR3
+            \item \textbf{FPGA Fabric:} 85k Logic Cells, 220 DSP Slices
+            \item \textbf{BRAM:} 4.9 Mb
+        \end{itemize}
+        
+    \end{column}
+    \begin{column}{0.45\textwidth}
+        \includegraphics[width=\textwidth]{assets/2716853-zynq-7000s-diagram.jpg}
+    \end{column}
+\end{columns}
+\end{frame}
+
+\begin{frame}{FPGA дээрх хэрэгжүүлэлтийн архитектур}
+    \begin{center}
+                \includegraphics[width=0.8\textwidth]{assets/TIMER.pdf}
+    \end{center}
+\end{frame}
+
+
+%=======================================================================
+
+
+\section{Хэрэгжүүлэлт}
+\begin{frame}
+        \begin{itemize}
+        \item Хөгжүүлэлтийн орчин бэлдсэн(PC дээр Xilinx Vivado, Vitis, Vitis HLS , Zynq 7000 Processing system дээр FreeRTOS суулгасан) 
+        \item Туршилтын платформ бэлдсэн
+        \item Хурд олох алгоритмын симуляцийг хийсэн
+        \item Энкодерын утга болон хугацааны мэдээллйиг FPGA дээр авж FIFO-д хадгалсан
+        \item ARM Cortex-A9 CORE 0 Bare-metal дээр FIFO-с энкодерын утгыг авсан.
+        \item ARM Cortex-A9 CORE 1 Petalinux суулгаж ажиллуусан.
+        \item FPGA дээр байршил тодорхойлох алгоритмыг хэрэгжүүлж байгаа.
+\end{itemize}
+\end{frame}
+\begin{frame}{Симуляцын дата цуглуулахад зориулсан туршилтын платформ}
+\begin{columns}
+    \begin{column}{0.45\textwidth}
+        \includegraphics[height=0.8\textheight]{assets/Omron.jpeg}
+    \end{column}
+    \begin{column}{0.45\textwidth}
+        \includegraphics[height=0.8\textheight]{assets/circle.jpeg}
+    \end{column}
+\end{columns}
+\end{frame}
+
+\begin{frame}{Симуляцын дата цуглуулах хийх явцад гарсан алдаа}
+\begin{columns}
+    \begin{column}{0.4\textwidth}
+        \includegraphics[height=0.5\textheight]{assets/error0.jpeg}
+    \end{column}
+    \begin{column}{0.4\textwidth}
+        \includegraphics[height=0.5\textheight]{assets/error.jpeg}
+    \end{column}
+\end{columns}
+\end{frame}
+
+\begin{frame}{Симуляци үр дүн}
+\begin{columns}
+    \begin{column}{0.45\textwidth}
+        \includegraphics[height=0.8\textheight]{assets/Exp1-eps-converted-to.pdf}
+    \end{column}
+    \begin{column}{0.45\textwidth}
+        \includegraphics[height=0.8\textheight]{assets/traj-Delta=1-eps-converted-to.pdf}
+    \end{column}
+\end{columns}
+\end{frame}
+
+
+\begin{frame}{Механик хийц}
+\begin{columns}
+    \begin{column}{0.4\textwidth}
+        \centering
+        \includegraphics[height=0.8\textheight]{assets/platform1.jpeg}
+    \end{column}
+    \begin{column}{0.55\textwidth}
+        \includegraphics[height=0.8\textheight]{assets/platform_CAD.jpeg}
+    \end{column}
+\end{columns}
+\end{frame}
+\begin{frame}{Block design}
+    \begin{center}
+        \includegraphics[width=0.9\textwidth]{assets/Block design.jpeg}
+    \end{center}
+\end{frame}
+\begin{frame}{Таймер}
+        \centering
+            \includegraphics[height=0.9\textheight]{assets/timing.png}
+\end{frame}
+\begin{frame}{Энкодерын чиглэл тодорхойлох}
+    \centering
+        \includegraphics[width=0.82\textwidth,keepaspectratio]{assets/dir_signal.png}
+\end{frame}
+\begin{frame}{Bare-metal дээр FIFO-с энкодерын утгыг авах}
+    \centering
+        \includegraphics[height=0.9\textheight]{assets/uart.jpeg}
+\end{frame}
+\begin{frame}{Petalinux суулгаж ажиллуусан}
+    \centering
+        \includegraphics[height=0.9\textheight]{assets/petalinux.png}
+
+\end{frame}
+\begin{frame}{ Цаашид хийгдэх ажил}
+    \begin{center}
+        \begin{itemize}
+            \item Хурд тооцоолох алгоритмуудыг arm CPU нь дээр хэрэгжүүлэх
+             \item Дугуйн хурдны мэдээллийг ашиглан роботын байрлалыг тооцоолох алгоритмыг FPGA дээр хэрэгжүүлэх
+             \item Байршил тодорхойлох алгоритмын үр дүнг туршилтын платформ дээр турших
+             \item Туршилтын үр дүнг LiDAR болон IMU мэдрэгчийн мэдээлэлтэй харьцуулан шалгах
+        \end{itemize}
+    \end{center}
+\end{frame}
+
+%=======================================================================
+\

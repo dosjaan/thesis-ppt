@@ -1,0 +1,7 @@
+\xpginauxfiletrue 
+\selectlanguage *{english}
+\beamer@sectionintoc {1}{Зорилго}{3}{0}{1}
+\beamer@sectionintoc {2}{Зорилт}{4}{0}{2}
+\beamer@sectionintoc {3}{Өмнөх хэрэгжүүлэлт}{5}{0}{3}
+\beamer@sectionintoc {4}{Системийн бүтэц}{7}{0}{4}
+\beamer@sectionintoc {5}{Хэрэгжүүлэлт}{9}{0}{5}
